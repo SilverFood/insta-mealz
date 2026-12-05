@@ -354,7 +354,7 @@ export function ProductCard({
             alt={product.name}
             width={280}
             height={280}
-            className="h-[86%] w-[86%] object-contain"
+            className="h-[86%] w-[86%] scale-[1.45] object-contain"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.35 }}

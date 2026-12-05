@@ -30,6 +30,7 @@ const heroItem = {
 };
 
 const isPouch = (src: string) => /_(front|back)\.png$/.test(src);
+const isFrontPouch = (src: string) => /_front\.png$/.test(src);
 
 const galleryImages = (product: Product) => (product.gallery.length ? product.gallery : [product.image]);
 
@@ -103,7 +104,7 @@ export function ProductView({ product }: { product: Product }) {
               key={primaryImage}
               src={primaryImage}
               alt={product.name}
-              className={`h-full w-full transition-opacity duration-300 ${isPouch(primaryImage) ? "object-contain p-4" : "object-cover"}`}
+              className={`h-full w-full transition-opacity duration-300 ${isFrontPouch(primaryImage) ? "scale-[1.45] object-contain" : isPouch(primaryImage) ? "object-contain p-4" : "object-cover"}`}
             />
             {images.length > 1 ? (
               <button
@@ -142,7 +143,7 @@ export function ProductView({ product }: { product: Product }) {
                       : "opacity-65 ring-1 ring-[#1d2f16]/12 hover:opacity-100 hover:ring-[#1d2f16]/35"
                   }`}
                 >
-                  <img src={src} alt="" className={`pointer-events-none h-full w-full ${isPouch(src) ? "object-contain p-1.5" : "object-cover"}`} />
+                  <img src={src} alt="" className={`pointer-events-none h-full w-full ${isFrontPouch(src) ? "scale-[1.45] object-contain" : isPouch(src) ? "object-contain p-1.5" : "object-cover"}`} />
                 </button>
               );
             })}

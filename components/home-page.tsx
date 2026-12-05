@@ -259,7 +259,7 @@ export function HomePage() {
                   <img
                     src={product.image}
                     alt={isCurrent ? product.name : ""}
-                    className={`h-full w-full object-contain ${isCurrent ? "scale-[1.02]" : "scale-[0.96]"}`}
+                    className="h-full w-full scale-[1.45] object-contain"
                   />
                 </motion.button>
               );
